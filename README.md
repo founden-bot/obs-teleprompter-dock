@@ -54,3 +54,9 @@ Both are made by YapCam, the team that publishes this repository.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+## 2027 Creator & Online Course Guides
+
+- **Full step-by-step walkthrough (DEV Community):** [I Built a Single-File Offline Teleprompter Dock for OBS Studio (MIT HTML, No Plugin Needed)](https://dev.to/yapcam/i-built-a-single-file-offline-teleprompter-dock-for-obs-studio-mit-html-no-plugin-needed-38je)
+- **Online Course & Hardware Guide (Elgato Prompter, NEEWER X14 III, OBS, Slide Notes):** [Best Teleprompter for YouTube & Online Courses (2027)](https://yapcam.cc/vs/best-teleprompter-for-youtube-and-courses-2027) · [DEV Community Guide](https://dev.to/yapcam/how-to-record-online-course-videos-with-natural-eye-contact-in-2027-slides-obs-ipad-glass-rigs-3f10)
+- **January 2027 7 Days, 7 Videos Challenge Scripts:** [yapcam.cc/new-year-video-scripts](https://yapcam.cc/new-year-video-scripts) · [日本語ガイド (Note.com)](https://note.com/yapcam/n/n558b124fb0b6)
+- **Send scripts directly from Claude, Perplexity, ChatGPT, or Gemini (free zero-auth MCP):** `https://yapcam.cc/api/mcp` ([setup guide](https://yapcam.cc/assistants))
