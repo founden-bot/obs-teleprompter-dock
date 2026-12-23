@@ -37,12 +37,16 @@ The single file makes no network requests and has no analytics. Your script, spe
 
 ## Voice following
 
-OBS's built-in browser has no access to the microphone, so no browser dock inside OBS can listen to you; inside OBS this dock scrolls at the speed you set.
+OBS gives its docks no microphone, so the offline file in this repository scrolls at the speed you set.
 
-If you want the script to **follow your voice** (it moves as you speak, waits when you pause, and catches up when you skip a line):
+If you want the script to **move while you speak and wait while you pause**, the hosted dock at [yapcam.cc/dock](https://yapcam.cc/dock) has a **Follow Voice** button with two ways to hear you:
 
-- The hosted dock at [yapcam.cc/dock](https://yapcam.cc/dock) has a **Follow voice** button that hands your script to a floating teleprompter in Chrome or Edge, which listens while OBS keeps recording your camera. Its interface speaks English, Spanish, Portuguese, German, French, Japanese, Italian, Korean, Turkish and Indonesian. Setup guide: [yapcam.cc/obs-dock](https://yapcam.cc/obs-dock).
-- On iPhone and iPad, [YapCam](https://apps.apple.com/app/id6809358324) records the video itself with the script under the lens following your voice in 33 languages.
+- **The microphone OBS records.** The dock talks to the WebSocket server that ships inside OBS Studio (28 and newer). Turn it on once under **Tools > WebSocket Server Settings**, press **Follow Voice** and paste the server password. Then pressing **Record** in OBS starts the script, stopping the recording stops it, and in between it moves at your words per minute while you speak. The dock only learns how loud the microphone is: no sound leaves OBS, and the password stays on your computer.
+- **Your phone or your normal browser.** One of them listens and the script in OBS follows word by word, and catches up when you skip a line.
+
+Voice is free 3 times a week (half an hour each) and unlimited with [Web Pro](https://yapcam.cc/pricing). Scrolling at a set speed is free without limits. The hosted dock speaks English, Spanish, Portuguese, German, French, Japanese, Italian, Korean, Turkish and Indonesian. Setup guide: [yapcam.cc/obs-dock](https://yapcam.cc/obs-dock).
+
+On iPhone and iPad, [YapCam](https://apps.apple.com/app/id6809358324) records the video itself with the script under the lens following your voice in 33 languages.
 
 Both are made by YapCam, the team that publishes this repository.
 
