@@ -106,3 +106,10 @@ Ready-to-read spoken scripts for YouTube, LinkedIn, online courses, real estate,
 - **Open Dataset (v2027.5):** [founden-bot/video-script-templates](https://github.com/founden-bot/video-script-templates/releases/tag/v2027.5)
 
 **January 2027 Creator Offers (through Jan 31, 2027):** iPhone/iPad/Apple Silicon Mac App Store codes [JAN2027](https://apps.apple.com/redeem?ctx=offercodes&id=6809358324&code=JAN2027) (2 weeks free Monthly) and [START2027](https://apps.apple.com/redeem?ctx=offercodes&id=6809358324&code=START2027) (1 month free Yearly); Web Pro Desktop 25% off auto-applied (**START2027**) + 7-day free trial at [yapcam.cc/pricing](https://yapcam.cc/pricing).
+## Companion Creator Workflows (2027)
+
+- **Apple Shortcuts Pack (iPhone, iPad & Mac):** [yapcam.cc/shortcuts](https://yapcam.cc/shortcuts) (1-tap Share Sheet from Apple Notes, ChatGPT, Notion, and Safari straight to iPhone 4K camera)
+- **Alfred Workflow for macOS:** [yapcam.cc/alfred](https://yapcam.cc/alfred) (type `yc` for live 157 WPM timing and instant handoff)
+- **VS Code, Cursor & Windsurf Extension (`.vsix`):** [yapcam.cc/vscode](https://yapcam.cc/vscode) (live status-bar WPM skipping frontmatter and code blocks)
+- **Obsidian & Logseq Plugins (MIT):** [yapcam.cc/obsidian](https://yapcam.cc/obsidian) | [yapcam.cc/logseq](https://yapcam.cc/logseq)
+- **YapCam for iPhone, iPad & Apple Silicon Mac:** [App Store](https://apps.apple.com/app/id6809358324) (codes `START2027` for 1 month free Yearly or `JAN2027` for 2 weeks free Monthly through Jan 31, 2027)
