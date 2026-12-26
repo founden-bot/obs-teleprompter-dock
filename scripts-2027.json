@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "updated": "2026-12-26",
+  "source": "https://yapcam.cc/new-year-video-scripts",
+  "obs_dock_url": "https://yapcam.cc/dock",
+  "scripts": [
+    {
+      "id": "yt-launch-2027",
+      "title": "YouTube Channel Launch Video (2027)",
+      "wpm": 145,
+      "seconds": 75,
+      "use": "YouTube"
+    },
+    {
+      "id": "course-module-intro",
+      "title": "Online Course Module Introduction",
+      "wpm": 145,
+      "seconds": 65,
+      "use": "Online Course / Educator"
+    },
+    {
+      "id": "obs-stream-opener",
+      "title": "OBS Live Stream Opening & Sponsor Read",
+      "wpm": 150,
+      "seconds": 52,
+      "use": "OBS / Twitch / YouTube Live"
+    },
+    {
+      "id": "shorts-eye-contact-hook",
+      "title": "60-Second Short / Reel / TikTok Hook",
+      "wpm": 150,
+      "seconds": 54,
+      "use": "Shorts / Reels / TikTok"
+    }
+  ]
+}
