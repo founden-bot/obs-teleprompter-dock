@@ -83,3 +83,12 @@ MIT. See [LICENSE](LICENSE).
   - **OBS & Windows Voice (`Web Pro Voice`)**: Code `START2027` takes **25% off** (**$7.49 once**, no subscription) at [yapcam.cc/pricing](https://yapcam.cc/pricing?utm_source=github&utm_medium=repo&utm_campaign=obs-v2-2027).
   - **Full Browser Web Pro**: 7-day free trial ($0 today), or **Lifetime for $36.75 once** with `START2027`.
   - **iPhone, iPad & Apple Silicon Mac App**: Redeem `START2027` (1 month free on Yearly) or `JAN2027` (2 weeks free on Monthly) at [yapcam.cc/new-year-video-scripts](https://yapcam.cc/new-year-video-scripts?utm_source=github&utm_medium=repo&utm_campaign=obs-v2-2027).
+
+## January 2027 Offers & Native Mac/iOS Apps
+
+- **YapCam for Mac on Setapp (Apple Silicon, macOS 26+):** Floats over full-screen Zoom, Keynote, Loom, and OBS with on-device voice following (7 free days on Setapp): https://setapp.com/apps/yapcam
+- **YapCam on the App Store (iPhone, iPad & Apple Silicon Mac):** Free download with 33-language on-device voice following: https://apps.apple.com/app/id6809358324
+  - Code `START2027`: first month of YapCam Pro Yearly free (through Feb 28, 2027)
+  - Code `JAN2027`: first two weeks of YapCam Pro Monthly free (through Feb 28, 2027)
+- **YapCam Web Pro (Windows, Intel Mac, OBS Dock, Browser Floating Window):** 7-day free trial ($0 due today) + code `START2027` auto-applied for 25% off through Jan 31, 2027 ($7.49 once for Web Pro Voice, $36.75 once for Lifetime): https://yapcam.cc/pricing
+- **Free 2027 Educator, Podcaster & Sales-Video Script Pack (12 CC BY 4.0 scripts):** https://github.com/founden-bot/video-script-templates/releases/tag/v2027.4
