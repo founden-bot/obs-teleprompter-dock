@@ -73,3 +73,13 @@ MIT. See [LICENSE](LICENSE).
 - App Store localized hubs (iPhone, iPad & Apple Silicon Mac): [English](https://yapcam.cc/) · [Español](https://yapcam.cc/es) · [Português](https://yapcam.cc/pt) · [Français](https://yapcam.cc/fr) · [Italiano](https://yapcam.cc/it) · [Nederlands](https://yapcam.cc/nl) · [Deutsch](https://yapcam.cc/de) · [日本語](https://yapcam.cc/ja) · [Tiếng Việt](https://yapcam.cc/vi) · [Bahasa Indonesia](https://yapcam.cc/id) · [한국어](https://yapcam.cc/ko) · [Türkçe](https://yapcam.cc/tr)
 - [2027 New Year Video Script Pack & 7 Days, 7 Videos Challenge](https://yapcam.cc/new-year-video-scripts) (8 ready-to-read scripts plus iOS App Store code `START2027` for the first month of YapCam Pro Yearly free through Feb 28, 2027)
 - [All 10 On-Device Creator Video Apps by YapCam](https://yapcam.cc/apps) (voice teleprompter, auto captions, offline video transcriber, Target-MB compressor, noise remover, stabilizer, background remover, face blur, dual camera, and audio extractor)
+
+## v2.0.0: OBS Recording Companion, Phone QR Unlock & 2027 Creator Script Pack
+
+- **`yapcam-obs-sync.lua`** (MIT): Drop into OBS Studio (**Tools -> Scripts**) to log take counts and durations automatically alongside the YapCam dock.
+- **`SCRIPTS_2027.md` & `scripts-2027.json`**: Ready-to-read YouTube channel launch, online course module, OBS livestream opener, and 60-second Short scripts timed for 140 to 150 WPM.
+- **Voice-Following OBS Dock + Instant Phone Unlock**: Paste `https://yapcam.cc/dock` into **Docks -> Custom Browser Docks**. Connect OBS WebSocket once and the script auto-starts with OBS Record, follows your voice, and lets you unlock unlimited voice following via a phone QR code (Apple Pay / Google Pay) with zero card typing inside OBS.
+- **January 2027 Launch Offers (through Jan 31, 2027)**:
+  - **OBS & Windows Voice (`Web Pro Voice`)**: Code `START2027` takes **25% off** (**$7.49 once**, no subscription) at [yapcam.cc/pricing](https://yapcam.cc/pricing?utm_source=github&utm_medium=repo&utm_campaign=obs-v2-2027).
+  - **Full Browser Web Pro**: 7-day free trial ($0 today), or **Lifetime for $36.75 once** with `START2027`.
+  - **iPhone, iPad & Apple Silicon Mac App**: Redeem `START2027` (1 month free on Yearly) or `JAN2027` (2 weeks free on Monthly) at [yapcam.cc/new-year-video-scripts](https://yapcam.cc/new-year-video-scripts?utm_source=github&utm_medium=repo&utm_campaign=obs-v2-2027).
