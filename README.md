@@ -113,3 +113,12 @@ Ready-to-read spoken scripts for YouTube, LinkedIn, online courses, real estate,
 - **VS Code, Cursor & Windsurf Extension (`.vsix`):** [yapcam.cc/vscode](https://yapcam.cc/vscode) (live status-bar WPM skipping frontmatter and code blocks)
 - **Obsidian & Logseq Plugins (MIT):** [yapcam.cc/obsidian](https://yapcam.cc/obsidian) | [yapcam.cc/logseq](https://yapcam.cc/logseq)
 - **YapCam for iPhone, iPad & Apple Silicon Mac:** [App Store](https://apps.apple.com/app/id6809358324) (codes `START2027` for 1 month free Yearly or `JAN2027` for 2 weeks free Monthly through Jan 31, 2027)
+---
+
+<!-- jan2027-switcher-matrix -->
+## Switching From BIGVU, PromptSmart, CapCut, or Fixed-Speed Teleprompters (January 2027)
+
+- **Side-by-side switcher guides:** [YapCam vs BIGVU ($24.99/mo)](https://yapcam.cc/vs/bigvu?utm_source=github&utm_medium=community&utm_campaign=jan2027_switcher&utm_content=obs-teleprompter-dock) · [vs PromptSmart Pro](https://yapcam.cc/vs/promptsmart-pro?utm_source=github&utm_medium=community&utm_campaign=jan2027_switcher&utm_content=obs-teleprompter-dock) · [vs CapCut 5,000-char limit](https://yapcam.cc/vs/capcut-teleprompter?utm_source=github&utm_medium=community&utm_campaign=jan2027_switcher&utm_content=obs-teleprompter-dock) · [OBS Studio Teleprompter](https://yapcam.cc/vs/obs-browser-teleprompter?utm_source=github&utm_medium=community&utm_campaign=jan2027_switcher&utm_content=obs-teleprompter-dock) · [YouTube & Online Courses](https://yapcam.cc/vs/best-teleprompter-for-youtube-and-courses-2027?utm_source=github&utm_medium=community&utm_campaign=jan2027_switcher&utm_content=obs-teleprompter-dock)
+- **Try live with zero signup:** [Free voice-following browser teleprompter](https://yapcam.cc/teleprompter?utm_source=github&utm_medium=community&utm_campaign=jan2027_switcher&utm_content=obs-teleprompter-dock)
+- **App Store Pro (iPhone, iPad, Apple Silicon Mac, separate purchase):** Redeem **`START2027`** for [1 full month free on Yearly](https://apps.apple.com/redeem?ctx=offercodes&id=6809358324&code=START2027) or **`JAN2027`** for [2 weeks free on Monthly](https://apps.apple.com/redeem?ctx=offercodes&id=6809358324&code=JAN2027) (through Feb 28, 2027).
+- **Web Pro & OBS/Windows Voice (Stripe Checkout, separate purchase):** [7-day $0-today trial + 25% off with `START2027`](https://yapcam.cc/pricing?utm_source=github&utm_medium=community&utm_campaign=jan2027_switcher&utm_content=obs-teleprompter-dock) ($5.99/mo, $19/yr, $49 -> $36.75 once; OBS/Windows Web Pro Voice $9.99 -> $7.49 once, through Jan 31, 2027).
