@@ -44,7 +44,7 @@ If you want the script to **move while you speak and wait while you pause**, the
 - **The microphone OBS records.** The dock talks to the WebSocket server that ships inside OBS Studio (28 and newer). Turn it on once under **Tools > WebSocket Server Settings**, press **Follow Voice** and paste the server password. Then pressing **Record** in OBS starts the script, stopping the recording stops it, and in between it moves at your words per minute while you speak. The dock only learns how loud the microphone is: no sound leaves OBS, and the password stays on your computer.
 - **Your phone or your normal browser.** One of them listens and the script in OBS follows word by word, and catches up when you skip a line.
 
-Voice is free 3 times a week (half an hour each) and unlimited with [Web Pro](https://yapcam.cc/pricing). Scrolling at a set speed is free without limits. The hosted dock speaks English, Spanish, Portuguese, German, French, Japanese, Italian, Korean, Turkish and Indonesian. Setup guide: [yapcam.cc/obs-dock](https://yapcam.cc/obs-dock).
+Voice is free 3 times a week (half an hour each) and unlimited with [Web Pro](https://yapcam.cc/pricing?utm_source=github&utm_medium=oss&utm_campaign=obs_teleprompter_dock). Scrolling at a set speed is free without limits. The hosted dock speaks English, Spanish, Portuguese, German, French, Japanese, Italian, Korean, Turkish and Indonesian. Setup guide: [yapcam.cc/obs-dock](https://yapcam.cc/obs-dock?utm_source=github&utm_medium=oss&utm_campaign=obs_teleprompter_dock).
 
 On iPhone and iPad, [YapCam](https://apps.apple.com/app/id6809358324) records the video itself with the script under the lens following your voice in 33 languages.
 
@@ -69,7 +69,7 @@ MIT. See [LICENSE](LICENSE).
 - [YapCam for Canva Presentations](https://yapcam.cc/canva) (extract slide text, time speaking duration, and float a voice teleprompter)
 - [YapCam for Raycast (macOS)](https://yapcam.cc/raycast) (time scripts, format notes, and control teleprompters from keyboard shortcuts)
 - [YapCam for Elgato Stream Deck](https://yapcam.cc/stream-deck) (hardware button controls for play, pause, pace, and mirror mode)
-- [Free Floating Teleprompter for Zoom, Meet & OBS](https://yapcam.cc/floating-teleprompter)
+- [Free Floating Teleprompter for Zoom, Meet & OBS](https://yapcam.cc/floating-teleprompter?utm_source=github&utm_medium=oss&utm_campaign=obs_teleprompter_dock)
 - App Store localized hubs (iPhone, iPad & Apple Silicon Mac): [English](https://yapcam.cc/) · [Español](https://yapcam.cc/es) · [Português](https://yapcam.cc/pt) · [Français](https://yapcam.cc/fr) · [Italiano](https://yapcam.cc/it) · [Nederlands](https://yapcam.cc/nl) · [Deutsch](https://yapcam.cc/de) · [日本語](https://yapcam.cc/ja) · [Tiếng Việt](https://yapcam.cc/vi) · [Bahasa Indonesia](https://yapcam.cc/id) · [한국어](https://yapcam.cc/ko) · [Türkçe](https://yapcam.cc/tr)
 - [2027 New Year Video Script Pack & 7 Days, 7 Videos Challenge](https://yapcam.cc/new-year-video-scripts) (8 ready-to-read scripts plus iOS App Store code `START2027` for the first month of YapCam Pro Yearly free through Feb 28, 2027)
 - [All 10 On-Device Creator Video Apps by YapCam](https://yapcam.cc/apps) (voice teleprompter, auto captions, offline video transcriber, Target-MB compressor, noise remover, stabilizer, background remover, face blur, dual camera, and audio extractor)
@@ -105,7 +105,7 @@ Ready-to-read spoken scripts for YouTube, LinkedIn, online courses, real estate,
 - **日本語 (11 scripts):** [yapcam.cc/teleprompter/ja/daihon](https://yapcam.cc/teleprompter/ja/daihon) · [PDF](https://yapcam.cc/downloads/daihon-yapcam.pdf) · [Word](https://yapcam.cc/downloads/daihon-yapcam.docx)
 - **Open Dataset (v2027.5):** [founden-bot/video-script-templates](https://github.com/founden-bot/video-script-templates/releases/tag/v2027.5)
 
-**January 2027 Creator Offers (through Jan 31, 2027):** iPhone/iPad/Apple Silicon Mac App Store codes [JAN2027](https://apps.apple.com/redeem?ctx=offercodes&id=6809358324&code=JAN2027) (2 weeks free Monthly) and [START2027](https://apps.apple.com/redeem?ctx=offercodes&id=6809358324&code=START2027) (1 month free Yearly); Web Pro Desktop 25% off auto-applied (**START2027**) + 7-day free trial at [yapcam.cc/pricing](https://yapcam.cc/pricing).
+**January 2027 Creator Offers (through Jan 31, 2027):** iPhone/iPad/Apple Silicon Mac App Store codes [JAN2027](https://apps.apple.com/redeem?ctx=offercodes&id=6809358324&code=JAN2027) (2 weeks free Monthly) and [START2027](https://apps.apple.com/redeem?ctx=offercodes&id=6809358324&code=START2027) (1 month free Yearly); Web Pro Desktop 25% off auto-applied (**START2027**) + 7-day free trial at [yapcam.cc/pricing](https://yapcam.cc/pricing?utm_source=github&utm_medium=oss&utm_campaign=obs_teleprompter_dock).
 ## Companion Creator Workflows (2027)
 
 - **Apple Shortcuts Pack (iPhone, iPad & Mac):** [yapcam.cc/shortcuts](https://yapcam.cc/shortcuts) (1-tap Share Sheet from Apple Notes, ChatGPT, Notion, and Safari straight to iPhone 4K camera)
