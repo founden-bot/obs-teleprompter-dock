@@ -17,6 +17,14 @@ Your script scrolls inside the OBS window, so it never appears in your scene, yo
 
 Presets go in the URL: `?wpm=150&size=28&mirror=1`.
 
+## Rehearse a video
+
+Download the [offline dock](https://github.com/founden-bot/obs-teleprompter-dock/releases/download/v2.1.0/teleprompter-dock.html) and choose **Scripts**. Pick a language and a YouTube intro, LinkedIn update, course welcome or sales follow-up. Fill the brackets, press **Done**, then **Play**. **My original script** takes you back to your own draft. Each example keeps separate edits on this computer.
+
+To open a particular example whenever OBS starts, add `?lang=ja&starter=course` to the file address. Use `en`, `de`, `ja` or `es` and `youtube`, `linkedin`, `course` or `sales`. The [filming kit](https://github.com/founden-bot/obs-teleprompter-dock/releases/download/v2.1.0/first-take.zip) includes the plain text versions, a ten-day shot list and a link for each hosted dock.
+
+Away from OBS? [Rehearse the YouTube intro in a webcam recorder](https://yapcam.cc/teleprompter?mode=record&starter=youtube&utm_source=github&utm_medium=obs&utm_campaign=jan27_first_take). The browser has its own draft. Paste your edits there if you want to carry them over.
+
 ## Controls
 
 | Key (click the dock first) | Action |
