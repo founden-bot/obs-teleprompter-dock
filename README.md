@@ -186,3 +186,7 @@ Recording or editing away from OBS? YapCam's 37-app offline iOS suite runs 100% 
 
 - Full suite directory & 1-tap `START2027` links: **[Offline iPhone Creator Suite](https://founden-bot.github.io/video-script-templates/ios-creator-suite.html)**
 - Top tools: [YapCam Teleprompter](https://apps.apple.com/app/id6809358324) | [Yaptrim](https://apps.apple.com/app/id6852252003) | [Yapblur](https://apps.apple.com/app/id6852143718) | [Yaptitle Captions](https://apps.apple.com/app/id6852001741) | [Yaptwin Dual Camera](https://apps.apple.com/app/id6852051515) | [Yapsteady Stabilizer](https://apps.apple.com/app/id6852172370)
+
+### Unscripted Calls, Webinars & Online Courses (Bullet-Point Mode)
+
+Prefer short talking points instead of reading word-for-word? Launch YapCam's free browser [Bullet-Point Teleprompter](https://yapcam.cc/bullet-point-teleprompter?utm_source=github&utm_medium=readme&utm_campaign=jan2027_bullet_prompter) (6 timed 2027 presets for client calls, Zoom/Meet webinars, courses, YouTube, LinkedIn, and podcasts; zero sign-up; [CC-BY-4.0 outlines pack](https://founden-bot.github.io/video-script-templates/bullet-point-teleprompter-2027.html)).
