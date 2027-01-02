@@ -6,6 +6,11 @@ Your script scrolls inside the OBS window, so it never appears in your scene, yo
 
 ![The dock in mirror mode](docs/dock.png)
 
+
+## Live Interactive OBS Dock Preview
+
+Try the standalone dock directly in your browser and copy the one-click hosted OBS URL (`https://yapcam.cc/dock`) at **[founden-bot.github.io/obs-teleprompter-dock](https://founden-bot.github.io/obs-teleprompter-dock/)**.
+
 ## Add it to OBS in one minute
 
 1. In OBS Studio open **Docks > Custom Browser Docks...**
