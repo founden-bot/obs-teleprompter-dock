@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter dock for OBS Studio</title>
+<!--
+  OBS Teleprompter Dock: a single-file teleprompter for an OBS Studio Custom Browser Dock.
+  No install, no plugin, no network calls, no tracking. MIT License.
+  Docks -> Custom Browser Docks -> URL: file:///path/to/teleprompter-dock.html
+  Optional presets in the URL: ?wpm=150&size=28&mirror=1&starter=course&lang=ja
+  Keys (click the dock first): Space play/pause, Up/Down speed, +/- text size, Home back to the top, E edit.
+-->
+<style>
+  :root { color-scheme: dark; --bg: #0b0d12; --panel: #151922; --line: #262c38; --ink: #eef1f6; --dim: #8a93a6; --accent: #7aa2ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  button { background: #202634; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button[aria-pressed="true"] { background: #2a3a66; border-color: var(--accent); }
+  .num { font-variant-numeric: tabular-nums; color: var(--dim); min-width: 56px; text-align: center; }
+  .spacer { flex: 1; }
+  #stage { position: relative; flex: 1; overflow: hidden; }
+  #scroller { position: absolute; inset: 0; overflow-y: auto; padding: 40vh 18px 60vh; scrollbar-width: none; }
+  #scroller::-webkit-scrollbar { display: none; }
+  #text { white-space: pre-wrap; word-wrap: break-word; font-weight: 600; line-height: 1.45; max-width: 60ch; margin: 0 auto; }
+  #stage.mirror #text { transform: scaleX(-1); }
+  #guide { position: absolute; left: 0; right: 0; top: 40%; height: 2px; background: var(--accent); opacity: .35; pointer-events: none; }
+  #progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); width: 0; }
+  #editor { flex: 1; display: none; padding: 8px; }
+  #editor textarea { width: 100%; height: 100%; resize: none; background: #10131a; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 15px/1.5 system-ui, sans-serif; }
+  body.editing #stage { display: none; }
+  body.editing #editor { display: block; }
+  .foot { padding: 5px 8px; color: var(--dim); font-size: 12px; border-top: 1px solid var(--line); background: var(--panel); }
+  #library { box-sizing: border-box; max-width: min(94vw, 430px); max-height: 92vh; padding: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 14px; }
+  #library::backdrop { background: rgb(0 0 0 / 65%); }
+  #library h2 { font-size: 17px; margin: 0 0 8px; }
+  #library button { min-height: 36px; }
+  #library p { margin: 6px 0 12px; }
+  #languages { display: flex; flex-wrap: wrap; gap: 4px; }
+  #formats { display: grid; gap: 5px; margin: 10px 0; }
+  #formats button { text-align: left; }
+  #editor { min-height: 0; }
+</style>
+</head>
+<body>
+  <div class="bar" role="toolbar" aria-label="Teleprompter controls">
+    <button id="play" aria-pressed="false" title="Space">Play</button>
+    <button id="top" title="Home">Top</button>
+    <button id="slower" aria-label="Slower">-</button><span class="num" id="wpm">145 wpm</span><button id="faster" aria-label="Faster">+</button>
+    <button id="smaller" aria-label="Smaller text">A-</button><span class="num" id="size">28 px</span><button id="bigger" aria-label="Bigger text">A+</button>
+    <button id="mirror" aria-pressed="false">Mirror</button>
+    <span class="spacer"></span>
+    <span class="num" id="left"></span>
+    <button id="choose" aria-haspopup="dialog">Scripts</button>
+    <button id="edit" aria-pressed="false">Edit script</button>
+  </div>
+  <dialog id="library" aria-labelledby="heading">
+    <h2 id="heading">Choose a script</h2>
+    <p>Each script keeps your edits separately on this device. Clear a script and press Done to restore its example.</p>
+    <div id="languages" role="group" aria-label="Language"></div>
+    <div id="formats"></div>
+    <button id="original">My original script</button>
+    <button id="close">Close</button>
+  </dialog>
+  <div id="stage"><div id="scroller"><div id="text"></div></div><div id="guide"></div><div id="progress"></div></div>
+  <div id="editor"><textarea id="input" spellcheck="true" aria-label="Your script"></textarea></div>
+  <div class="foot">Your script stays in this dock (saved on this computer only). Speed is words per minute: 130 to 160 is a natural speaking pace.</div>
+<script>
+(() => {
+  const SAMPLE = "Paste your script here with Edit script.\n\nThis dock lives in the OBS interface, not in your scene, so viewers never see it. Put the dock right under your camera, press Play or the space bar, and read at your own pace.\n\nUse the up and down keys to change the speed while you talk, and Mirror if you read through teleprompter glass.";
+  const $ = (id) => document.getElementById(id);
+  const store = { get(k, d) { try { const v = localStorage.getItem("obs-tp-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem("obs-tp-" + k, JSON.stringify(v)); } catch {} } };
+  const q = new URLSearchParams(location.search);
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  // Public writing exercises also available in the first-take kit.
+  const examples = {
+    "de/course": "Öffne [Datei oder Programm] und suche [Element].\n\nAm Ende dieser Lektion hast du [Ergebnis] selbst erstellt.\n\nDen ersten Schritt machen wir zusammen. [Schritt erklären.]\n\nHalte das Video kurz an. Siehst du [Merkmal]? Dann kann es weitergehen.",
+    "de/linkedin": "Diese Woche haben wir eine Kleinigkeit bei [Aufgabe] geändert.\n\nFrüher haben wir [alte Methode]. Jetzt [neue Methode].\n\nAls Erstes ist mir [Beobachtung] aufgefallen. Wie macht ihr das in eurem Team?",
+    "de/sales": "Hallo [Name], Sie wollten wissen, wie Sie [Aufgabe] ohne [Hindernis] erledigen können.\n\nIch zeige Ihnen kurz die entscheidende Stelle. [Einen Schritt am Bildschirm erklären.]\n\nPasst das zu Ihrem Ablauf oder soll ich Ihnen [Alternative] zeigen?",
+    "de/youtube": "Eine Woche lang habe ich [Änderung] ausprobiert. Eine Sache hat mich überrascht.\n\nSchau mal, was passiert, wenn ich [Schritt zeigen].\n\nWenn du im Januar loslegen willst, probier zuerst [kleine Aufgabe] aus. Was fällt dir auf?",
+    "en/course": "Open [file or tool] and find [first item].\n\nBy the end of this lesson, you'll have made [one concrete result].\n\nLet's do the first step together. [Show the step.]\n\nPause here. If you see [checkpoint], you're ready to move on.",
+    "en/linkedin": "We changed one thing about [task] this week.\n\nWe used to [old approach]. Now we [new approach].\n\nThe first difference I noticed was [specific observation]. How does your team handle this?",
+    "en/sales": "Hi [name]. You asked how to [task] without [frustration].\n\nHere's the part I wanted to show you. [Describe one action on screen.]\n\nDoes that fit the way your team works, or should I show you [alternative]?",
+    "en/youtube": "I tried [one change] for a week. Here's what surprised me.\n\nWatch what happens when I [show the step].\n\nIf you're trying this in January, start with [small action]. Tell me what you notice.",
+    "es/course": "Abre [archivo o herramienta] y busca [elemento].\n\nAl terminar la lección, tendrás [resultado concreto].\n\nVamos a hacer el primer paso juntos. [Explica el paso.]\n\nPausa el video. Si ves [señal], ya puedes continuar.",
+    "es/linkedin": "Esta semana cambiamos una cosa en el equipo al hacer [tarea].\n\nAntes [método anterior]. Ahora [método nuevo].\n\nLo primero que noté fue [observación concreta]. ¿Cómo lo hacen en tu equipo?",
+    "es/sales": "Hola, [nombre]. Me preguntaste cómo hacer [tarea] sin [obstáculo].\n\nTe enseño la parte que comentamos. [Explica una acción en pantalla.]\n\n¿Encaja con la forma de trabajar de tu equipo o prefieres que te muestre [alternativa]?",
+    "es/youtube": "Durante una semana probé [un cambio]. Hubo algo que me sorprendió.\n\nMira qué pasa cuando [muestra el paso].\n\nSi quieres empezar en enero, prueba primero con [acción sencilla]. ¿Qué notas?",
+    "ja/course": "[ファイル名]を開いて、[項目]を探してください。\n\n今日の目標は、[完成させるもの]を自分で作ることです。\n\n最初の操作を一緒にやってみましょう。[手順の説明]\n\nここで動画を止めて、[確認する箇所]を見てください。",
+    "ja/linkedin": "今週、チームで[作業]の進め方を一つ変えました。\n\nこれまでは[以前の方法]でしたが、今は[新しい方法]にしています。\n\n最初に気づいたのは[具体的な変化]です。皆さんのチームではどうしていますか。",
+    "ja/sales": "[お名前]さん、先日は[課題]についてお聞かせいただき、ありがとうございました。\n\nご質問のあった操作を、画面でお見せします。[一つの操作を説明]\n\nこの方法で今のお仕事に取り入れられそうでしょうか。必要でしたら[別の方法]もご紹介します。",
+    "ja/youtube": "一週間、[変えたこと]を試してみました。意外だったのは[気づき]です。\n\n実際に[操作]をすると、ここが変わります。\n\n年明けに始めるなら、まず[小さな一歩]から試してみてください。"
+};
+  const formats = ["youtube", "linkedin", "course", "sales"];
+  const names = {
+    en: ["YouTube intro", "LinkedIn update", "Course welcome", "Sales follow-up"],
+    de: ["YouTube-Einstieg", "LinkedIn-Beitrag", "Kursbeginn", "Nach dem Verkaufsgespräch"],
+    es: ["Introducción de YouTube", "Actualización de LinkedIn", "Inicio de una clase", "Seguimiento de ventas"],
+    ja: ["YouTubeの冒頭", "LinkedInの近況報告", "講座の導入", "商談後のフォロー"]
+  };
+  const supported = lang => Object.hasOwn(names, lang);
+  const preset = (supported(q.get("lang")) ? q.get("lang") : "en") + "/" + q.get("starter");
+  let active = Object.hasOwn(examples, preset) ? preset : "";
+  let language = active.split("/")[0] || (supported(q.get("lang")) ? q.get("lang") : "en");
+  const key = () => active ? "script/" + active : "script";
+  const draft = () => store.get(key(), examples[active] || SAMPLE);
+  let script = draft();
+  let wpm = clamp(Number(q.get("wpm")) || store.get("wpm", 145), 60, 260);
+  let size = clamp(Number(q.get("size")) || store.get("size", 28), 14, 72);
+  let mirror = q.get("mirror") === "1" || store.get("mirror", false);
+  let playing = false, last = 0, carry = 0, raf = 0;
+
+  // Recalculate when editing, not inside the animation loop. Scripts with no spaces need word boundaries too.
+  function wordCount(text) {
+    if (/[ぁ-ヿ一-鿿]/u.test(text)) {
+      if (typeof Intl.Segmenter === "function") {
+        const parts = new Intl.Segmenter("ja", { granularity: "word" }).segment(text);
+        return Array.from(parts).filter(part => part.isWordLike).length;
+      }
+      return Math.ceil(text.replace(/\s/g, "").length / 2);
+    }
+    return (text.trim().match(/\S+/g) || []).length;
+  }
+  let count = wordCount(script);
+  const words = () => count;
+  function render() {
+    $("text").textContent = script;
+    $("text").style.fontSize = size + "px";
+    $("wpm").textContent = wpm + " wpm";
+    $("size").textContent = size + " px";
+    $("stage").classList.toggle("mirror", mirror);
+    $("mirror").setAttribute("aria-pressed", String(mirror));
+    $("play").textContent = playing ? "Pause" : "Play";
+    $("play").setAttribute("aria-pressed", String(playing));
+    updateLeft();
+  }
+  function scrollable() { const s = $("scroller"); return Math.max(1, s.scrollHeight - s.clientHeight); }
+  function updateLeft() {
+    const s = $("scroller"), frac = s.scrollTop / scrollable();
+    $("progress").style.width = (frac * 100).toFixed(1) + "%";
+    const secs = Math.round(words() * (1 - frac) / wpm * 60);
+    $("left").textContent = Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0") + " left";
+  }
+  // Pixels per second from words per minute: the text's own height per word, so speed holds at any text size or dock width.
+  function pxPerSecond() {
+    const textHeight = $("text").scrollHeight || 1;
+    return (textHeight / Math.max(1, words())) * (wpm / 60);
+  }
+  function tick(t) {
+    if (!playing) return;
+    if (last) {
+      const s = $("scroller");
+      carry += pxPerSecond() * (t - last) / 1000;
+      const step = Math.floor(carry);
+      if (step > 0) { s.scrollTop += step; carry -= step; }
+      if (s.scrollTop >= scrollable() - 1) { setPlaying(false); }
+      updateLeft();
+    }
+    last = t; if (playing) raf = requestAnimationFrame(tick);
+  }
+  function setPlaying(on) {
+    playing = on; last = 0; carry = 0; cancelAnimationFrame(raf);
+    if (on) { if (document.body.classList.contains("editing")) setEditing(false); raf = requestAnimationFrame(tick); }
+    render();
+  }
+  function setEditing(on) {
+    if (on) { setPlaying(false); $("input").value = script; }
+    else {
+      script = $("input").value.trim() || examples[active] || SAMPLE;
+      count = wordCount(script);
+      store.set(key(), script);
+    }
+    document.body.classList.toggle("editing", on);
+    $("edit").textContent = on ? "Done" : "Edit script";
+    $("edit").setAttribute("aria-pressed", String(on));
+    render();
+    if (on) $("input").focus();
+  }
+  const setWpm = (v) => { wpm = clamp(v, 60, 260); store.set("wpm", wpm); render(); };
+  const setSize = (v) => { size = clamp(v, 14, 72); store.set("size", size); render(); };
+
+  function choose(id) {
+    active = id;
+    script = draft();
+    count = wordCount(script);
+    $("library").close();
+    $("scroller").scrollTop = 0;
+    setEditing(true);
+    const field = $("input");
+    const slot = script.match(/\[[^\]\n]+\]/);
+    if (slot) field.setSelectionRange(slot.index, slot.index + slot[0].length);
+  }
+  function showFormats(lang) {
+    language = lang;
+    for (const button of $("languages").children) button.setAttribute("aria-pressed", String(button.lang === lang));
+    $("formats").replaceChildren(...formats.map((format, i) => {
+      const button = document.createElement("button");
+      button.lang = lang;
+      button.textContent = names[lang][i];
+      button.onclick = () => choose(lang + "/" + format);
+      return button;
+    }));
+  }
+  for (const lang of Object.keys(names)) {
+    const button = document.createElement("button");
+    button.lang = lang;
+    button.textContent = lang === "ja" ? "日本語" : lang.toUpperCase();
+    button.onclick = () => showFormats(lang);
+    $("languages").append(button);
+  }
+  $("choose").onclick = () => {
+    setPlaying(false);
+    if (document.body.classList.contains("editing")) setEditing(false);
+    showFormats(language);
+    $("library").showModal();
+  };
+  $("original").onclick = () => choose("");
+  $("close").onclick = () => $("library").close();
+  $("play").onclick = () => setPlaying(!playing);
+  $("top").onclick = () => { $("scroller").scrollTop = 0; updateLeft(); };
+  $("slower").onclick = () => setWpm(wpm - 10);
+  $("faster").onclick = () => setWpm(wpm + 10);
+  $("smaller").onclick = () => setSize(size - 2);
+  $("bigger").onclick = () => setSize(size + 2);
+  $("mirror").onclick = () => { mirror = !mirror; store.set("mirror", mirror); render(); };
+  $("edit").onclick = () => setEditing(!document.body.classList.contains("editing"));
+  $("scroller").addEventListener("scroll", updateLeft);
+  window.addEventListener("keydown", (e) => {
+    if ($("library").open) return;
+    if (document.body.classList.contains("editing")) { if (e.key === "Escape") setEditing(false); return; }
+    if (e.target.closest && e.target.closest("button") && (e.code === "Space" || e.key === "Enter")) return;
+    const k = e.key;
+    if (e.code === "Space") { e.preventDefault(); setPlaying(!playing); }
+    else if (k === "ArrowUp") { e.preventDefault(); setWpm(wpm + 10); }
+    else if (k === "ArrowDown") { e.preventDefault(); setWpm(wpm - 10); }
+    else if (k === "+" || k === "=") setSize(size + 2);
+    else if (k === "-") setSize(size - 2);
+    else if (k === "Home") { $("scroller").scrollTop = 0; updateLeft(); }
+    else if (k === "e" || k === "E") { e.preventDefault(); setEditing(true); }
+  });
+  window.addEventListener("resize", updateLeft);
+  render();
+})();
+</script>
+</body>
+</html>
