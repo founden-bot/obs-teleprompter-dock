@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBS Studio &amp; Streamlabs Teleprompter Dock | YapCam</title>
+<meta name="description" content="Free offline-first OBS Studio Custom Browser Dock teleprompter + voice-following live browser teleprompter for YouTube, podcast, Loom, and online-course creators.">
+<style>
+  :root { --bg:#ffffff; --surface:#f7f8fa; --border:#e2e6ee; --ink:#141821; --muted:#525c70; --accent:#1856d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 20px 48px; }
+  h1 { font-size:1.8rem; margin:0 0 8px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); margin:0 0 20px; max-width:720px; }
+  .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:20px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .copy-row { display:flex; gap:8px; margin:10px 0 14px; }
+  .copy-row input { flex:1; border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; background:#fff; color:var(--ink); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; padding:9px 15px; border-radius:10px; font-weight:600; font-size:0.9rem; text-decoration:none; cursor:pointer; border:1px solid transparent; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-secondary { background:#fff; color:var(--ink); border-color:var(--border); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  iframe { width:100%; height:440px; border:1px solid var(--border); border-radius:12px; background:#0b0d12; }
+  ol { padding-left:20px; margin:8px 0 14px; color:var(--muted); font-size:0.94rem; }
+  li { margin-bottom:6px; }
+  code { background:#eef1f6; padding:2px 6px; border-radius:5px; font-size:0.84rem; }
+  .foot { margin-top:24px; padding-top:16px; border-top:1px solid var(--border); font-size:0.88rem; color:var(--muted); }
+  .foot a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Free OBS Studio &amp; Streamlabs Teleprompter Dock</h1>
+  <p class="sub">Dock a clean, zero-install teleprompter directly inside OBS Studio (Docks &gt; Custom Browser Docks) so you keep eye contact with your lens while recording YouTube tutorials, video podcasts, Loom walkthroughs, or online-course lessons.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:1.1rem;">Option 1: Hosted Voice-Following OBS Dock</h2>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:0.92rem;">Paste this URL into OBS Studio &rarr; <strong>Docks &rarr; Custom Browser Docks</strong> for unlimited free fixed-speed reading plus local voice-following scroll:</p>
+      <div class="copy-row">
+        <input id="dockUrl" type="text" readonly value="https://yapcam.cc/dock">
+        <button id="copyBtn" type="button" class="btn btn-primary">Copy URL</button>
+      </div>
+      <ol>
+        <li>Open OBS Studio &rarr; <strong>Docks</strong> &rarr; <strong>Custom Browser Docks...</strong></li>
+        <li>Name it <code>Teleprompter</code>, paste <code>https://yapcam.cc/dock</code>, and click <strong>Apply</strong>.</li>
+        <li>Drag the dock right below your webcam lens and press <strong>Space</strong> to start.</li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://yapcam.cc/teleprompter?autostart=1&amp;utm_source=github_pages&amp;utm_medium=obs_dock&amp;utm_campaign=jan2027_creator" target="_blank" rel="noopener">Open Full Voice Teleprompter</a>
+        <a class="btn btn-secondary" href="https://yapcam.cc/obs-dock?utm_source=github_pages&amp;utm_medium=obs_dock&amp;utm_campaign=jan2027_creator" target="_blank" rel="noopener">OBS Setup Guide</a>
+        <a class="btn btn-secondary" href="https://yapcam.cc/pricing?utm_source=github_pages&amp;utm_medium=obs_dock&amp;utm_campaign=jan2027_creator" target="_blank" rel="noopener">Web Pro (7-Day Free Trial)</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:0.98rem;">Option 2: Interactive Offline MIT Dock Preview</strong>
+        <a class="btn btn-secondary" style="padding:6px 11px;font-size:0.82rem;" href="./dock.html" target="_blank" rel="noopener">Open Standalone Dock</a>
+      </div>
+      <iframe src="./dock.html" title="OBS Teleprompter Dock interactive preview"></iframe>
+    </div>
+  </div>
+
+  <div class="foot">
+    <strong>More 2027 creator workflows:</strong>
+    <a href="https://founden-bot.github.io/video-script-templates/" target="_blank" rel="noopener">Interactive Script Pacing Calculator</a> &middot;
+    <a href="https://yapcam.cc/assistants?utm_source=github_pages&amp;utm_medium=obs_dock&amp;utm_campaign=jan2027_creator" target="_blank" rel="noopener">Claude / Perplexity / Gemini Zero-Auth MCP</a> (<code>https://yapcam.cc/api/mcp</code>) &middot;
+    <a href="https://apps.apple.com/app/id6751797635?pt=128172579&amp;ct=github_obs_jan27&amp;mt=8" target="_blank" rel="noopener">iPhone &amp; iPad 4K App</a>.
+    New Year offer: code <code>START2027</code> (25% off solo Web Pro) or <code>TEAM2027</code> (5-seat / 15-seat team &amp; educator passes).
+  </div>
+</div>
+<script>
+document.getElementById("copyBtn").addEventListener("click", function () {
+  var el = document.getElementById("dockUrl");
+  el.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(el.value).catch(function () {});
+  }
+  this.textContent = "Copied!";
+  var self = this;
+  setTimeout(function () { self.textContent = "Copy URL"; }, 1800);
+});
+</script>
+</body>
+</html>
