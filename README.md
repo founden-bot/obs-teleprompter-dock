@@ -180,3 +180,9 @@ Use the same voice-following engine right in your browser without installing any
 - **Yappip** (Video Over Video & Reactions): [App Store](https://apps.apple.com/app/id6854221609?pt=128679637&ct=gh_obs_jan27&mt=8) · [Guide](https://yapcam.cc/picture-in-picture-video?utm_source=github&utm_medium=readme&utm_campaign=gh_obs_jan27)
 - **Yapsharp** (Sharpen, Denoise & 4K Upscale): [App Store](https://apps.apple.com/app/id6854305177?pt=128679637&ct=gh_obs_jan27&mt=8) · [Guide](https://yapcam.cc/enhance-video?utm_source=github&utm_medium=readme&utm_campaign=gh_obs_jan27)
 - **Yapsub** (Burn SRT & VTT Into Video): [App Store](https://apps.apple.com/app/id6854319950?pt=128679637&ct=gh_obs_jan27&mt=8) · [Guide](https://yapcam.cc/add-subtitles-to-video?utm_source=github&utm_medium=readme&utm_campaign=gh_obs_jan27)
+## Companion Offline iPhone & iPad Video Apps (37 Apps, Code `START2027`)
+
+Recording or editing away from OBS? YapCam's 37-app offline iOS suite runs 100% on-device with zero uploads and zero watermarks. Use Apple App Store offer code **`START2027`** for your **1st month free on Yearly** (YapCam Pro unlocks YapCam + 32 companion apps):
+
+- Full suite directory & 1-tap `START2027` links: **[Offline iPhone Creator Suite](https://founden-bot.github.io/video-script-templates/ios-creator-suite.html)**
+- Top tools: [YapCam Teleprompter](https://apps.apple.com/app/id6809358324) | [Yaptrim](https://apps.apple.com/app/id6852252003) | [Yapblur](https://apps.apple.com/app/id6852143718) | [Yaptitle Captions](https://apps.apple.com/app/id6852001741) | [Yaptwin Dual Camera](https://apps.apple.com/app/id6852051515) | [Yapsteady Stabilizer](https://apps.apple.com/app/id6852172370)
